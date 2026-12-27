@@ -32,7 +32,7 @@
     var p = new URLSearchParams(window.location.search);
     if (p.has("import") || p.has("data")) {
       var s = document.createElement("style");
-      s.textContent = "main > *:not(#import-banner):not(#importBanner):not(.import-card):not(#birthdays-redirect-screen), body > .card:not(#import-banner):not(#importBanner):not(.import-card), #support, .support-card { display: none !important; }";
+      s.textContent = "main > *:not(#import-banner):not(#importBanner):not(#import-card):not(#birthdays-redirect-screen), body > .card:not(#import-banner):not(#importBanner):not(#import-card), #support, .support-card { display: none !important; }";
       document.head.appendChild(s);
     }
   })();
@@ -74,7 +74,7 @@
     document.getElementById("import-btn").href = deepLink;
 
     // Try to open the app automatically
-    window.location.href = deepLink;
+    setTimeout(function() { window.location.href = deepLink; }, 150);
 
     // If still here after 1.5s, the app didn't open — show fallback message
     setTimeout(function() {
